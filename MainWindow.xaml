@@ -1,0 +1,372 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Window
+    x:Class="Velvet.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:Velvet.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Title="Velvet"
+    mc:Ignorable="d">
+
+    <Grid
+        x:Name="RootGrid"
+        Background="{StaticResource VelvetBgPrimaryBrush}"
+        IsTabStop="True"
+        KeyDown="RootGrid_KeyDown">
+        
+        <!-- Page Frame spans the whole window -->
+        <Frame x:Name="NavFrame" Background="{StaticResource VelvetBgPrimaryBrush}" />
+
+        <Grid x:Name="TopChrome" VerticalAlignment="Top">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="32" />
+                <RowDefinition Height="52" />
+            </Grid.RowDefinitions>
+
+            <!-- Title Bar -->
+            <TitleBar
+                x:Name="AppTitleBar"
+                Title="Velvet"
+                Height="32"
+                Background="#2E2E2E"
+                IsBackButtonVisible="False"
+                IsPaneToggleButtonVisible="False">
+                <TitleBar.IconSource>
+                    <ImageIconSource ImageSource="Assets/AppIcon.ico" />
+                </TitleBar.IconSource>
+            </TitleBar>
+
+            <!-- Native app navigation. It lives below the title bar so it does not reserve title-bar height. -->
+            <Grid
+                x:Name="NavBar"
+                Grid.Row="1"
+                Padding="16,0"
+                VerticalAlignment="Top">
+                <Grid.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                        <GradientStop Color="#D006060A" Offset="0" />
+                        <GradientStop Color="#7806060A" Offset="0.66" />
+                        <GradientStop Color="#0006060A" Offset="1" />
+                    </LinearGradientBrush>
+                </Grid.Background>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel
+                    x:Name="NavButtonsPanel"
+                    Orientation="Horizontal"
+                    Spacing="6"
+                    VerticalAlignment="Center">
+                    <controls:HandButton x:Name="HomeNavButton" Tag="home" Click="NavButton_Click" MinHeight="34" BorderThickness="0">
+                        <StackPanel Orientation="Horizontal" Spacing="7">
+                            <FontIcon Glyph="&#xE80F;" FontSize="14" />
+                            <TextBlock Text="Home" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </controls:HandButton>
+                    <controls:HandButton x:Name="MoviesNavButton" Tag="movies" Click="NavButton_Click" MinHeight="34" BorderThickness="0">
+                        <StackPanel Orientation="Horizontal" Spacing="7">
+                            <FontIcon Glyph="&#xE8B2;" FontSize="14" />
+                            <TextBlock Text="Movies" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </controls:HandButton>
+                    <controls:HandButton x:Name="TVNavButton" Tag="tvshows" Click="NavButton_Click" MinHeight="34" BorderThickness="0">
+                        <StackPanel Orientation="Horizontal" Spacing="7">
+                            <FontIcon Glyph="&#xE7F4;" FontSize="14" />
+                            <TextBlock Text="TV Shows" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </controls:HandButton>
+                    <controls:HandButton x:Name="AnimeNavButton" Tag="anime" Click="NavButton_Click" MinHeight="34" BorderThickness="0">
+                        <StackPanel Orientation="Horizontal" Spacing="7">
+                            <FontIcon Glyph="&#xE916;" FontSize="14" />
+                            <TextBlock Text="Anime" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </controls:HandButton>
+                    <controls:HandButton x:Name="MyListNavButton" Tag="mylist" Click="NavButton_Click" MinHeight="34" BorderThickness="0">
+                        <StackPanel Orientation="Horizontal" Spacing="7">
+                            <FontIcon Glyph="&#xE728;" FontSize="14" />
+                            <TextBlock Text="My List" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </controls:HandButton>
+                </StackPanel>
+
+                <StackPanel
+                    Grid.Column="1"
+                    Orientation="Horizontal"
+                    Spacing="10"
+                    VerticalAlignment="Center">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <controls:HandButton
+                            x:Name="SearchToggleButton"
+                            Width="38"
+                            Height="38"
+                            BorderThickness="0"
+                            Background="Transparent"
+                            Click="SearchToggleButton_Click">
+                            <FontIcon Glyph="&#xE721;" FontSize="16" />
+                        </controls:HandButton>
+                        <AutoSuggestBox
+                            x:Name="SearchBox"
+                            Grid.Column="1"
+                            PlaceholderText="Search..."
+                            QueryIcon="Find"
+                            QuerySubmitted="SearchBox_QuerySubmitted"
+                            TextChanged="SearchBox_TextChanged"
+                            Width="260"
+                            Visibility="Collapsed"
+                            IsTabStop="False"
+                            Margin="4,0,0,0" />
+                    </Grid>
+
+                    <controls:HandButton
+                        x:Name="SettingsButton"
+                        Width="38"
+                        Height="38"
+                        BorderThickness="0"
+                        Background="Transparent">
+                        <FontIcon Glyph="&#xE713;" FontSize="16" />
+                        <controls:HandButton.Flyout>
+                            <Flyout Placement="BottomEdgeAlignedRight">
+                                <StackPanel Width="260" Padding="10" Spacing="12">
+                                    <TextBlock Text="Appearance" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource VelvetTextSecondaryBrush}" />
+                                    <Grid Background="#14FFFFFF" CornerRadius="18" Padding="3">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <controls:HandButton
+                                            x:Name="ClassicMenuStyleButton"
+                                            Content="Classic"
+                                            Tag="classic"
+                                            Height="30"
+                                            BorderThickness="0"
+                                            CornerRadius="15"
+                                            Click="MenuStyleButton_Click" />
+                                        <controls:HandButton
+                                            x:Name="PillMenuStyleButton"
+                                            Grid.Column="1"
+                                            Content="Pill"
+                                            Tag="pill"
+                                            Height="30"
+                                            BorderThickness="0"
+                                            CornerRadius="15"
+                                            Click="MenuStyleButton_Click" />
+                                    </Grid>
+                                </StackPanel>
+                            </Flyout>
+                        </controls:HandButton.Flyout>
+                    </controls:HandButton>
+                </StackPanel>
+            </Grid>
+        </Grid>
+
+        <!-- Detail Modal Overlay -->
+        <Grid
+            x:Name="DetailOverlay"
+            Grid.RowSpan="2"
+            Visibility="Collapsed"
+            IsTabStop="True"
+            PointerPressed="DetailOverlay_PointerPressed">
+            <Grid.Background>
+                <SolidColorBrush Color="Black" Opacity="0.75" />
+            </Grid.Background>
+            <Border
+                x:Name="DetailPanel"
+                MaxWidth="880"
+                MaxHeight="800"
+                Margin="40"
+                CornerRadius="14"
+                Background="{StaticResource VelvetBgSecondaryBrush}"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                PointerPressed="DetailPanel_PointerPressed">
+                <Grid>
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <Grid x:Name="DetailContent" MinWidth="700">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="420" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+
+                        <!-- Backdrop Image -->
+                        <Grid Grid.Row="0" CornerRadius="14,14,0,0">
+                            <Image x:Name="DetailBackdrop" Stretch="UniformToFill" />
+                            <Rectangle>
+                                <Rectangle.Fill>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                        <GradientStop Color="#001a1a1a" Offset="0.0" />
+                                        <GradientStop Color="#881a1a1a" Offset="0.5" />
+                                        <GradientStop Color="#FF1a1a1a" Offset="1.0" />
+                                    </LinearGradientBrush>
+                                </Rectangle.Fill>
+                            </Rectangle>
+                        </Grid>
+
+                        <!-- Detail Info -->
+                        <StackPanel Grid.Row="1" Padding="40,0,40,40" Margin="0,-110,0,0">
+                            <!-- Title Logo or Text -->
+                            <Image x:Name="DetailLogo" MaxWidth="360" MaxHeight="90"
+                                   HorizontalAlignment="Left" Margin="0,0,0,12"
+                                   Stretch="Uniform" Visibility="Collapsed" />
+                            <TextBlock x:Name="DetailTitle" FontFamily="{StaticResource NetflixSansBold}" FontSize="30" FontWeight="ExtraBold"
+                                       Foreground="White" TextWrapping="Wrap" Margin="0,0,0,12" />
+
+                            <!-- Meta -->
+                            <StackPanel x:Name="DetailMeta" Orientation="Horizontal" Spacing="12"
+                                        Margin="0,0,0,16">
+                                <TextBlock x:Name="DetailRating" FontWeight="Bold"
+                                           Foreground="{StaticResource VelvetImdbYellowBrush}" />
+                                <TextBlock x:Name="DetailYear" Foreground="{StaticResource VelvetTextSecondaryBrush}" />
+                                <TextBlock x:Name="DetailRuntime" Foreground="{StaticResource VelvetTextSecondaryBrush}" />
+                                <Border x:Name="DetailTypeBadge" BorderBrush="#6FFFFFFF" BorderThickness="1"
+                                        CornerRadius="4" Padding="8,2">
+                                    <TextBlock x:Name="DetailTypeText" FontSize="11" FontWeight="SemiBold" Foreground="White" />
+                                </Border>
+                            </StackPanel>
+
+                            <!-- Action Buttons -->
+                            <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,0,0,20">
+                                <controls:HandButton x:Name="DetailPlayBtn" Click="DetailPlay_Click"
+                                        Background="White" Foreground="#111111"
+                                        CornerRadius="6" Height="42" Padding="28,0">
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <FontIcon Glyph="&#xE768;" FontSize="18" Foreground="#111111" />
+                                        <TextBlock Text="Play" FontWeight="Bold" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                </controls:HandButton>
+                                <controls:HandButton x:Name="DetailListBtn" Click="DetailList_Click"
+                                        Background="#996D6D6E" Foreground="White"
+                                        CornerRadius="6" Height="42" Padding="22,0">
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <FontIcon x:Name="DetailListIcon" Glyph="&#xE728;" FontSize="16" />
+                                        <TextBlock x:Name="DetailListText" Text="My List" FontWeight="Bold" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                </controls:HandButton>
+                            </StackPanel>
+
+                            <!-- Overview -->
+                            <TextBlock x:Name="DetailOverview" FontSize="14.5" LineHeight="25"
+                                       Foreground="#D9FFFFFF" TextWrapping="Wrap" Margin="0,0,0,20"
+                                       MaxLines="6" />
+
+                            <!-- Details (Director, Cast, Genres) -->
+                            <StackPanel x:Name="DetailInfo" Spacing="4" Margin="0,0,0,16">
+                            </StackPanel>
+
+                            <!-- Season Picker -->
+                            <StackPanel x:Name="SeasonPickerPanel" Visibility="Collapsed" Margin="0,8,0,0">
+                                <TextBlock Text="Episodes" FontSize="18" FontWeight="Bold" Margin="0,0,0,12" />
+                                <ComboBox x:Name="SeasonSelector" SelectionChanged="SeasonSelector_Changed"
+                                          Margin="0,0,0,12" MinWidth="160" />
+                                <StackPanel x:Name="EpisodesList" Spacing="6" />
+                            </StackPanel>
+
+                            <!-- Similar Titles -->
+                            <StackPanel x:Name="SimilarPanel" Visibility="Collapsed" Margin="0,24,0,0">
+                                <TextBlock Text="More Like This" FontSize="18" FontWeight="Bold" Margin="0,0,0,12" />
+                                <GridView x:Name="SimilarGrid" IsItemClickEnabled="False"
+                                          SelectionMode="None">
+                                    <GridView.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <ItemsWrapGrid MaximumRowsOrColumns="6" Orientation="Horizontal"
+                                                           ItemWidth="120" ItemHeight="180" />
+                                        </ItemsPanelTemplate>
+                                    </GridView.ItemsPanel>
+                                </GridView>
+                            </StackPanel>
+                        </StackPanel>
+                    </Grid>
+                </ScrollViewer>
+                <Grid
+                    x:Name="DetailSkeletonOverlay"
+                    MinWidth="700"
+                    Visibility="Collapsed"
+                    IsHitTestVisible="False">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="420" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <controls:SkeletonBlock CornerRadius="14,14,0,0" />
+                    <StackPanel Grid.Row="1" Padding="40,0,40,40" Margin="0,-110,0,0" Spacing="14">
+                        <controls:SkeletonBlock Width="320" Height="72" HorizontalAlignment="Left" CornerRadius="6" />
+                        <StackPanel Orientation="Horizontal" Spacing="12">
+                            <controls:SkeletonBlock Width="64" Height="16" CornerRadius="4" />
+                            <controls:SkeletonBlock Width="44" Height="16" CornerRadius="4" />
+                            <controls:SkeletonBlock Width="76" Height="16" CornerRadius="4" />
+                            <controls:SkeletonBlock Width="58" Height="22" CornerRadius="4" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <controls:SkeletonBlock Width="116" Height="42" CornerRadius="6" />
+                            <controls:SkeletonBlock Width="122" Height="42" CornerRadius="6" />
+                        </StackPanel>
+                        <controls:SkeletonBlock Width="780" Height="18" HorizontalAlignment="Left" CornerRadius="4" />
+                        <controls:SkeletonBlock Width="720" Height="18" HorizontalAlignment="Left" CornerRadius="4" />
+                        <controls:SkeletonBlock Width="620" Height="18" HorizontalAlignment="Left" CornerRadius="4" />
+                        <controls:SkeletonBlock Width="520" Height="16" HorizontalAlignment="Left" Margin="0,8,0,0" CornerRadius="4" />
+                        <controls:SkeletonBlock Width="460" Height="16" HorizontalAlignment="Left" CornerRadius="4" />
+                    </StackPanel>
+                </Grid>
+                <controls:HandButton x:Name="DetailCloseBtn" Click="DetailClose_Click"
+                        HorizontalAlignment="Right" VerticalAlignment="Top"
+                        Margin="14" Width="38" Height="38"
+                        CornerRadius="19"
+                        Background="#CC121218" Foreground="White">
+                    <FontIcon Glyph="&#xE711;" FontSize="14" />
+                </controls:HandButton>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- Player Overlay -->
+        <Grid x:Name="PlayerOverlay" Grid.RowSpan="2" Visibility="Collapsed"
+              Background="{StaticResource VelvetBgPrimaryBrush}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="56" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <!-- Player Header -->
+            <Grid Grid.Row="0" Background="#CC141414" Padding="16,0">
+                <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                    <controls:HandButton x:Name="PlayerBackBtn" Click="PlayerBack_Click"
+                            Background="Transparent" Foreground="White" CornerRadius="20"
+                            Width="40" Height="40">
+                        <FontIcon Glyph="&#xE72B;" FontSize="16" />
+                    </controls:HandButton>
+                    <TextBlock x:Name="PlayerTitle" FontSize="16" FontWeight="SemiBold"
+                               Foreground="White" VerticalAlignment="Center" />
+                </StackPanel>
+            </Grid>
+            <!-- WebView2 Player -->
+            <WebView2 x:Name="PlayerWebView" Grid.Row="1" />
+        </Grid>
+
+        <!-- Toast Container -->
+        <StackPanel x:Name="ToastContainer" Grid.RowSpan="2"
+                    HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                    Margin="0,0,24,24" Spacing="8" />
+
+        <!-- Loading Overlay -->
+        <Grid x:Name="LoadingOverlay" Grid.RowSpan="2"
+              Background="{StaticResource VelvetBgPrimaryBrush}">
+            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="16">
+                <ProgressRing IsActive="True" Width="48" Height="48" Foreground="{StaticResource VelvetAccentBrush}" />
+                <TextBlock Text="VELVET" FontSize="28" FontWeight="Black" CharacterSpacing="200"
+                           HorizontalAlignment="Center">
+                    <TextBlock.Foreground>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                            <GradientStop Color="#e50914" Offset="0" />
+                            <GradientStop Color="#ff6b6b" Offset="0.5" />
+                            <GradientStop Color="#ff4081" Offset="1" />
+                        </LinearGradientBrush>
+                    </TextBlock.Foreground>
+                </TextBlock>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "Velvet (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "Velvet (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}
